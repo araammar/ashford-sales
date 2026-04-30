@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Rep Opportunity | Ashford Sales</title>
+  <meta name="description" content="Join Ashford Sales as a commission-only sales rep. 40% per close, 10% agency sourcing bonus for 12 months, full infrastructure provided." />
+
+  <!-- =============================================
+       FONTS
+  ============================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =============================================
+       LIBRARY CSS
+  ============================================== -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css"
+  />
+
+  <!-- =============================================
+       STYLESHEETS
+  ============================================== -->
+  <!-- Inline theme init: runs before CSS renders to prevent flash -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('ashford-theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+      else document.documentElement.removeAttribute('data-theme'); // force light default
+    })();
+  </script>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="reps.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       PAGE LOADER — full-screen intro sequence
+       Removed from layout after animation completes
+  ============================================== -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader__inner">
+      <p class="loader__logo">ASHFORD SALES</p>
+      <div class="loader__track">
+        <div class="loader__fill" id="loaderFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       PAGE TRANSITION — teal wipe overlay
+       Slides in on exit, hidden by default
+  ============================================== -->
+  <div id="page-transition" aria-hidden="true"></div>
+
+  <!-- Theme ripple — circular wipe for theme switch -->
+  <div id="theme-ripple" aria-hidden="true"></div>
+
+  <!-- Grain + lines overlays (same as index.html) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="lines-overlay" aria-hidden="true"></div>
+
+  <!-- =============================================
+       LOCOMOTIVE SCROLL CONTAINER
+  ============================================== -->
+  <div id="scroll-container" data-scroll-container>
+
+    <!-- ==========================================
+         NAVIGATION
+    =========================================== -->
+    <header class="nav-wrapper" id="navbar">
+      <nav class="nav container">
+
+        <a href="index.html" class="nav__logo">Ashford Sales</a>
+
+        <ul class="nav__links" id="navLinks">
+          <li><a href="#two-ways"     class="nav__link">How You Earn</a></li>
+          <li><a href="#the-numbers"  class="nav__link">The Numbers</a></li>
+          <li><a href="#who-we-want"  class="nav__link">Is This You?</a></li>
+          <li>
+            <a href="#apply" class="nav__link nav__link--cta">Apply Now</a>
+          </li>
+        </ul>
+
+        <!-- Nav controls: theme toggle + hamburger -->
+        <div class="nav__controls">
+          <button id="themeToggle" class="nav__theme-toggle" aria-label="Toggle colour theme" role="switch" aria-checked="false">
+            <span class="toggle__knob"></span>
+          </button>
+          <button class="nav__hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         HERO
+    =========================================== -->
+    <section id="reps-hero" class="section section--reps-hero" data-scroll-section>
+
+      <!-- Three.js particle canvas -->
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+      <!-- Dot grid + glow overlay -->
+      <div class="reps-hero__bg" aria-hidden="true"></div>
+
+      <!-- Bottom-right gradient orb -->
+      <div class="reps-hero__orb" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="reps-hero__content">
+
+          <p class="reps-hero__badge">SALES REP OPPORTUNITY</p>
+
+          <h1 class="reps-hero__heading">
+            <span class="reps-hero__heading-line" data-splitting>Close Deals. Keep 40%.</span>
+            <span class="reps-hero__heading-line" data-splitting>Build Passive Income.</span>
+          </h1>
+
+          <p class="reps-hero__sub">
+            We give you everything: leads, scripts, case studies, agency partners.
+            You focus on the only thing that matters: closing.
+          </p>
+
+          <!-- Three inline trust stats -->
+          <div class="reps-hero__trust-items">
+            <div class="reps-hero__trust-item">
+              <span class="reps-hero__trust-num">40%</span>
+              <span class="reps-hero__trust-label">Per Closed Deal</span>
+            </div>
+            <div class="reps-hero__trust-divider" aria-hidden="true"></div>
+            <div class="reps-hero__trust-item">
+              <span class="reps-hero__trust-num">10%</span>
+              <span class="reps-hero__trust-label">Agency Sourcing Bonus</span>
+            </div>
+            <div class="reps-hero__trust-divider" aria-hidden="true"></div>
+            <div class="reps-hero__trust-item">
+              <span class="reps-hero__trust-num">$1,000+</span>
+              <span class="reps-hero__trust-label">Avg Per Close</span>
+            </div>
+          </div>
+
+          <a href="#apply" class="btn btn--primary reps-hero__cta">
+            Apply to Join Ashford Sales <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         WHAT WE PROVIDE
+    =========================================== -->
+    <section id="what-we-provide" class="section section--wep" data-scroll-section>
+      <div class="container">
+
+        <div class="wep__header">
+          <span class="section-label">WHAT YOU GET</span>
+          <h2 class="wep__heading">Everything you need. Nothing you don't.</h2>
+          <p class="wep__subline">From day one you have everything a top closer needs to start producing.</p>
+        </div>
+
+        <div class="wep__grid">
+
+          <!-- Qualified Lead Lists -->
+          <div class="wep__card">
+            <div class="wep__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+                <rect x="9" y="3" width="6" height="4" rx="1"/>
+                <line x1="9" y1="12" x2="15" y2="12"/>
+                <line x1="9" y1="16" x2="13" y2="16"/>
+              </svg>
+            </div>
+            <h3 class="wep__card-title">Qualified Lead Lists</h3>
+            <p class="wep__card-desc">Pre-researched prospects identified by our system. No cold prospecting from scratch. Every contact is a real potential buyer.</p>
+          </div>
+
+          <!-- Proven Scripts -->
+          <div class="wep__card">
+            <div class="wep__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              </svg>
+            </div>
+            <h3 class="wep__card-title">Proven Scripts</h3>
+            <p class="wep__card-desc">Word-for-word call scripts with objection handling built in. Tested and refined across hundreds of dials so you don't have to figure it out yourself.</p>
+          </div>
+
+          <!-- Real Case Studies -->
+          <div class="wep__card">
+            <div class="wep__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6"  y1="20" x2="6"  y2="14"/>
+              </svg>
+            </div>
+            <h3 class="wep__card-title">Real Case Studies</h3>
+            <p class="wep__card-desc">Proof to back your pitch. Real results from real agency clients that you can reference on every call to build credibility instantly.</p>
+          </div>
+
+          <!-- Agency Partners Ready -->
+          <div class="wep__card">
+            <div class="wep__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <h3 class="wep__card-title">Agency Partners Ready</h3>
+            <p class="wep__card-desc">Fulfillment is handled. You close, the agency delivers. You never touch the client work, just collect your commission.</p>
+          </div>
+
+          <!-- Transparent Commission -->
+          <div class="wep__card">
+            <div class="wep__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+              </svg>
+            </div>
+            <h3 class="wep__card-title">Transparent Commission</h3>
+            <p class="wep__card-desc">40% per closed deal. Plus earn 10% on every deal from any agency you bring in for 12 months, whether you close it or another rep does. Sign multiple agencies with overlapping windows and build real recurring income stacks.</p>
+          </div>
+
+          <!-- Full Infrastructure -->
+          <div class="wep__card">
+            <div class="wep__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            </div>
+            <h3 class="wep__card-title">Full Infrastructure</h3>
+            <p class="wep__card-desc">Company email, CRM access, call tracker, and onboarding guide. You're day-one ready, not spending weeks setting things up yourself.</p>
+          </div>
+
+        </div><!-- /.wep__grid -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TWO WAYS TO EARN
+    =========================================== -->
+    <section id="two-ways" class="section section--two-ways" data-scroll-section>
+      <div class="container">
+
+        <div class="two-ways__header">
+          <span class="section-label">TWO INCOME STREAMS</span>
+          <h2 class="two-ways__heading">You earn two ways. Most reps only get one.</h2>
+        </div>
+
+        <div class="two-ways__cards">
+
+          <!-- Card 1 — Active: Closer -->
+          <div class="two-ways__card two-ways__card--active">
+            <p class="two-ways__card-label">AS A CLOSER</p>
+            <div class="two-ways__card-num">40%</div>
+            <p class="two-ways__card-desc">Every deal you close earns you 40% of the agency commission. On a $10k contract you pocket $1,000. Close more, earn more. Simple.</p>
+            <div class="two-ways__card-math">
+              $10k contract &nbsp;→&nbsp; $2,500 agency commission &nbsp;→&nbsp; <strong>$1,000 yours</strong>
+            </div>
+            <div class="two-ways__expand" id="expand-closer" aria-hidden="true">
+              <p class="two-ways__expand-text">Here is exactly how a deal works step by step:</p>
+              <p class="two-ways__expand-text">A prospect signs a $10,000 contract with the agency. The agency keeps 75% ($7,500) and pays the sales team 25% ($2,500). From that $2,500 pool: you as the closer receive 40% = $1,000. Ashford receives 50% = $1,250. The agency sourcing rep receives 10% = $250.</p>
+              <p class="two-ways__expand-text">On retainer contracts this repeats every month for up to 12 months. A single client on a $5,000/month retainer pays you $500 every month for a year, from one close.</p>
+              <p class="two-ways__expand-text">Your job is simple: get on calls, follow the script, close the deal. Everything else is handled.</p>
+            </div>
+            <button class="two-ways__learn-more" data-target="expand-closer" aria-expanded="false">Learn More →</button>
+          </div>
+
+          <!-- Card 2 — Passive: Agency Sourcer -->
+          <div class="two-ways__card two-ways__card--passive">
+            <p class="two-ways__card-label">AS AN AGENCY SOURCER</p>
+            <div class="two-ways__card-num">10%</div>
+            <p class="two-ways__card-desc">Find and sign an agency partner and earn 10% on every deal closed under that agency for 12 months, whether you close it or another rep does. Sign multiple agencies and stack multiple 12-month windows simultaneously.</p>
+            <div class="two-ways__card-math">
+              3 agencies &nbsp;×&nbsp; 3 deals/month &nbsp;×&nbsp; $250 &nbsp;=&nbsp; <strong>$2,250/month for 12 months</strong>
+            </div>
+            <div class="two-ways__expand" id="expand-sourcer" aria-hidden="true">
+              <p class="two-ways__expand-text">Here is exactly how agency sourcing works:</p>
+              <p class="two-ways__expand-text">If you identify a marketing agency in one of our target niches, reach out to them, and successfully get them to sign our partnership agreement. That agency becomes your agency.</p>
+              <p class="two-ways__expand-text">Every single deal closed under that agency from that point forward pays you 10% of the commission pool for 12 months, whether you closed it or a completely different rep did. After 12 months the window closes, but any new agencies you sign after that start a fresh 12-month window. Stack multiple agencies with overlapping windows and the passive income becomes significant.</p>
+              <p class="two-ways__expand-text">Example: You sign 3 agencies. Each agency closes 3 deals per month at $10k contracts. Each deal generates $2,500 in commission. Your 10% = $250 per deal. 3 agencies × 3 deals × $250 = $2,250 per month in passive income, on top of whatever you earn closing.</p>
+              <p class="two-ways__expand-text">The more agencies you sign, the more your passive income stacks. This is entirely optional. You can just close deals and ignore this. But the reps who build agency portfolios build real recurring income.</p>
+              <p class="two-ways__expand-text">To qualify: you find the agency, make initial contact, and get the partnership agreement signed. We handle everything after that.</p>
+            </div>
+            <button class="two-ways__learn-more" data-target="expand-sourcer" aria-expanded="false">Learn More →</button>
+          </div>
+
+        </div><!-- /.two-ways__cards -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         THE NUMBERS
+    =========================================== -->
+    <section id="the-numbers" class="section section--numbers" data-scroll-section>
+      <div class="container">
+
+        <div class="numbers__header">
+          <span class="section-label">THE MATH</span>
+          <h2 class="numbers__heading">What this actually pays.</h2>
+          <p class="numbers__subline">Real numbers. No hype. Here's exactly how the commission splits on a typical deal.</p>
+        </div>
+
+        <!-- Commission breakdown example -->
+        <div class="numbers__example">
+          <p class="numbers__example-label">Example deal</p>
+          <p class="numbers__example-deal">$10,000 contract</p>
+          <p class="numbers__example-note">Agency pays 25% commission to Ashford Sales = $2,500 total pool</p>
+
+          <!-- Animated split bar -->
+          <div class="numbers__bar" aria-label="Commission split: You 40%, Ashford 50%, Sourcing 10%">
+            <div class="numbers__bar-seg numbers__bar-seg--you" aria-label="You: $1,000">
+              You: $1,000
+            </div>
+            <div class="numbers__bar-seg numbers__bar-seg--aram" aria-label="Ashford: $1,250">
+              Ashford: $1,250
+            </div>
+            <div class="numbers__bar-seg numbers__bar-seg--source" aria-label="Sourcing: $250">
+              10%
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="numbers__bar-legend">
+            <div class="numbers__bar-legend-item">
+              <span class="numbers__bar-legend-dot numbers__bar-legend-dot--you"></span>
+              You (40%): $1,000
+            </div>
+            <div class="numbers__bar-legend-item">
+              <span class="numbers__bar-legend-dot numbers__bar-legend-dot--aram"></span>
+              Ashford (50%): $1,250
+            </div>
+            <div class="numbers__bar-legend-item">
+              <span class="numbers__bar-legend-dot numbers__bar-legend-dot--source"></span>
+              Sourcing (10%): $250
+            </div>
+          </div>
+        </div>
+
+        <!-- Scenario projections -->
+        <div class="numbers__scenarios">
+          <p class="numbers__scenarios-label">Monthly earnings at your close rate</p>
+
+          <div class="numbers__scenario">
+            <span class="numbers__scenario-closes">2 closes / month</span>
+            <span class="numbers__scenario-arrow">→</span>
+            <span class="numbers__scenario-earn">$2,000 / month</span>
+          </div>
+
+          <div class="numbers__scenario">
+            <span class="numbers__scenario-closes">4 closes / month</span>
+            <span class="numbers__scenario-arrow">→</span>
+            <span class="numbers__scenario-earn">$4,000 / month</span>
+          </div>
+
+          <div class="numbers__scenario">
+            <span class="numbers__scenario-closes">8 closes / month</span>
+            <span class="numbers__scenario-arrow">→</span>
+            <span class="numbers__scenario-earn">$8,000 / month</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         WHO WE'RE LOOKING FOR
+    =========================================== -->
+    <section id="who-we-want" class="section section--wwl" data-scroll-section>
+      <div class="container">
+
+        <div class="wwl__header">
+          <span class="section-label">IS THIS YOU</span>
+          <h2 class="wwl__heading">We want closers. Not talkers.</h2>
+          <p class="wwl__subline">This isn't for everyone. Here's who thrives here and who doesn't.</p>
+        </div>
+
+        <div class="wwl__cols">
+
+          <!-- YES column -->
+          <div class="wwl__col wwl__col--yes">
+            <p class="wwl__col-title">✓ &nbsp;You're a fit if…</p>
+            <ul class="wwl__list">
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✓</span>
+                Comfortable and confident on the phone
+              </li>
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✓</span>
+                B2B sales experience (preferred but not required)
+              </li>
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✓</span>
+                Self-motivated and driven by commission upside
+              </li>
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✓</span>
+                Coachable and willing to follow a system
+              </li>
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✓</span>
+                Looking for real earning potential, not a salary ceiling
+              </li>
+            </ul>
+          </div>
+
+          <!-- NO column -->
+          <div class="wwl__col wwl__col--no">
+            <p class="wwl__col-title">✗ &nbsp;Not a fit if…</p>
+            <ul class="wwl__list">
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✗</span>
+                Expecting hand-holding or daily management
+              </li>
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✗</span>
+                Needs a base salary to feel secure
+              </li>
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✗</span>
+                Not willing to learn and follow a proven script
+              </li>
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✗</span>
+                Looking for a casual, low-effort side gig
+              </li>
+              <li class="wwl__item">
+                <span class="wwl__item-icon">✗</span>
+                Gives up after the first few no's
+              </li>
+            </ul>
+          </div>
+
+        </div><!-- /.wwl__cols -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         HOW IT WORKS — REPS
+    =========================================== -->
+    <section id="rep-process" class="section section--rep-process" data-scroll-section>
+      <div class="container">
+
+        <div class="rep-process__header">
+          <span class="section-label">THE PROCESS</span>
+          <h2 class="rep-process__heading">Simple. Focused. Built for closers.</h2>
+          <p class="rep-process__subline">Four steps from application to first paycheck.</p>
+        </div>
+
+        <div class="rep-process__cards">
+
+          <!-- 01 -->
+          <div class="rep-process__card">
+            <span class="rep-process__card-num">01</span>
+            <div class="rep-process__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </div>
+            <h3 class="rep-process__card-title">Apply</h3>
+            <p class="rep-process__card-desc">Fill out a short application below. We review within 24 hours and reach out to schedule a quick 15-minute call.</p>
+          </div>
+
+          <!-- 02 -->
+          <div class="rep-process__card">
+            <span class="rep-process__card-num">02</span>
+            <div class="rep-process__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <h3 class="rep-process__card-title">Onboard</h3>
+            <p class="rep-process__card-desc">Sign your rep agreement, get your company email, and receive your complete starter pack: lead lists, scripts, and case studies.</p>
+          </div>
+
+          <!-- 03 -->
+          <div class="rep-process__card">
+            <span class="rep-process__card-num">03</span>
+            <div class="rep-process__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>
+              </svg>
+            </div>
+            <h3 class="rep-process__card-title">Close</h3>
+            <p class="rep-process__card-desc">Work the prospect through discovery and qualification. When they are ready, you submit a formal quote request to the agency through us. The agency sends back an official proposal. You present it to the prospect and close. You never create pricing or make commitments independently.</p>
+          </div>
+
+          <!-- 04 -->
+          <div class="rep-process__card">
+            <span class="rep-process__card-num">04</span>
+            <div class="rep-process__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
+              </svg>
+            </div>
+            <h3 class="rep-process__card-title">Get Paid</h3>
+            <p class="rep-process__card-desc">Commission paid within 14 days of the agency collecting. Passive residuals stack over time as the agencies you close keep growing.</p>
+          </div>
+
+        </div><!-- /.rep-process__cards -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         QUESTIONS
+    =========================================== -->
+    <section class="section section--questions" data-scroll-section>
+      <div class="container questions__inner">
+
+        <h2 class="questions__heading">Still have questions?</h2>
+        <p class="questions__sub">Completely normal. This is a real opportunity and you should understand it fully before applying. Reach out directly and we will walk you through everything.</p>
+
+        <div class="questions__options">
+
+          <div class="questions__option">
+            <p class="questions__option-label">SEND AN EMAIL</p>
+            <a href="mailto:info@ashfordsales.com" class="questions__option-contact">info@ashfordsales.com</a>
+            <p class="questions__option-note">We respond within 24 hours</p>
+          </div>
+
+          <div class="questions__option">
+            <p class="questions__option-label">PREFER TO DM?</p>
+            <a href="#" class="questions__option-contact">Find us on LinkedIn</a>
+            <p class="questions__option-note">Search Ashford Sales</p>
+          </div>
+
+        </div>
+
+        <p class="questions__footer-note"><em>No pressure. No pitch. Just honest answers.</em></p>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         APPLICATION FORM
+    =========================================== -->
+    <section id="apply" class="section section--apply" data-scroll-section>
+      <div class="container apply__inner">
+
+        <span class="section-label">APPLY NOW</span>
+
+        <h2 class="apply__heading">Ready to join?</h2>
+        <p class="apply__sub">We only work with reps who are serious. Fill this out and we'll be in touch within 24 hours.</p>
+
+        <form class="apply__form" name="rep-application" action="#" method="POST" novalidate>
+
+          <div class="apply__field">
+            <input type="text" name="name" id="apply-name" class="apply__input"
+                   placeholder="Full Name" required autocomplete="name">
+          </div>
+
+          <div class="apply__field">
+            <input type="email" name="email" id="apply-email" class="apply__input"
+                   placeholder="Email Address" required autocomplete="email">
+          </div>
+
+          <div class="apply__field">
+            <input type="tel" name="phone" id="apply-phone" class="apply__input"
+                   placeholder="Phone Number" required autocomplete="tel">
+          </div>
+
+          <div class="apply__field">
+            <select name="experience" id="apply-exp" class="apply__input apply__select" required>
+              <option value="" disabled selected>Years of Sales Experience</option>
+              <option value="0-1">0–1 years</option>
+              <option value="1-3">1–3 years</option>
+              <option value="3-5">3–5 years</option>
+              <option value="5+">5+ years</option>
+            </select>
+          </div>
+
+          <div class="apply__field">
+            <select name="b2b" id="apply-b2b" class="apply__input apply__select" required>
+              <option value="" disabled selected>Have you done B2B sales before?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="some">Some experience</option>
+            </select>
+          </div>
+
+          <div class="apply__field">
+            <textarea name="why" id="apply-why" class="apply__input"
+                      placeholder="Why do you want to join Ashford Sales?"
+                      rows="4" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary apply__submit">
+            Submit Application <span class="btn__arrow" aria-hidden="true">→</span>
+          </button>
+
+        </form>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="footer" data-scroll-section>
+      <div class="container footer__inner">
+        <p class="footer__logo">Ashford Sales</p>
+        <p class="footer__copy">&copy; <span id="year"></span> Ashford Sales. All rights reserved.</p>
+        <a href="index.html" class="footer__cta-link">For Agencies →</a>
+      </div>
+    </footer>
+
+  </div><!-- /#scroll-container -->
+
+  <!-- =============================================
+       LIBRARY JS — same load order as index.html
+  ============================================== -->
+
+  <!-- 1. Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+  <!-- 2. GSAP core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- 3. GSAP plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- 4. Locomotive Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+  <!-- 5. AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- 6. Splitting.js -->
+  <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+
+  <!-- 7. Lottie Web -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+  <!-- 8a. UI interactions -->
+  <script src="script.js"></script>
+
+  <!-- 8b. All animations (includes reps page block gated by #reps-hero check) -->
+  <script src="animations.js"></script>
+
+</body>
+</html>

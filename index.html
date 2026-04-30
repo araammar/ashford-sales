@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashford Sales | B2B Revenue Growth Agency</title>
+  <meta name="description" content="Ashford Sales — the B2B agency that fills your pipeline." />
+
+  <!-- =============================================
+       FONTS
+  ============================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =============================================
+       LIBRARY CSS — must load before styles.css
+       so our rules can override if needed
+  ============================================== -->
+
+  <!-- AOS — Animate On Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+  <!-- Splitting.js — character/word split animations -->
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css" />
+  <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css" />
+
+  <!-- Locomotive Scroll — smooth momentum scrolling -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css"
+  />
+
+  <!-- =============================================
+       PROJECT STYLESHEET
+  ============================================== -->
+  <!-- Inline theme init: runs before CSS renders to prevent flash -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('ashford-theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+      else document.documentElement.removeAttribute('data-theme'); // force light default
+    })();
+  </script>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       PAGE LOADER — full-screen intro sequence
+       Removed from layout after animation completes
+  ============================================== -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader__inner">
+      <p class="loader__logo">ASHFORD SALES</p>
+      <div class="loader__track">
+        <div class="loader__fill" id="loaderFill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =============================================
+       PAGE TRANSITION — teal wipe overlay
+       Slides in on exit, hidden by default
+  ============================================== -->
+  <div id="page-transition" aria-hidden="true"></div>
+
+  <!-- =============================================
+       THEME RIPPLE — circular wipe for theme switch
+       Position + size set by JS at click time
+  ============================================== -->
+  <div id="theme-ripple" aria-hidden="true"></div>
+
+  <!-- Grain texture overlay (fixed, pointer-events:none) -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <!-- Horizontal ruled lines overlay -->
+  <div class="lines-overlay" aria-hidden="true"></div>
+
+  <!-- =============================================
+       LOCOMOTIVE SCROLL CONTAINER
+       data-scroll-container is required by Locomotive
+  ============================================== -->
+  <div id="scroll-container" data-scroll-container>
+
+    <!-- ==========================================
+         NAVIGATION
+    =========================================== -->
+    <header class="nav-wrapper" id="navbar">
+      <nav class="nav container">
+
+        <!-- Logo -->
+        <a href="#hero" class="nav__logo">Ashford Sales</a>
+
+        <!-- Desktop links -->
+        <ul class="nav__links" id="navLinks">
+          <li><a href="#how-it-works" class="nav__link">How It Works</a></li>
+          <li><a href="#niches"       class="nav__link">Niches</a></li>
+          <li><a href="#results"      class="nav__link">Results</a></li>
+          <li>
+            <a href="#cta-final" class="nav__link nav__link--cta">Partner With Us</a>
+          </li>
+        </ul>
+
+        <!-- Nav controls: theme toggle + hamburger -->
+        <div class="nav__controls">
+          <button id="themeToggle" class="nav__theme-toggle" aria-label="Toggle colour theme" role="switch" aria-checked="false">
+            <span class="toggle__knob"></span>
+          </button>
+          <button class="nav__hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+
+      </nav>
+    </header>
+
+    <!-- ==========================================
+         SECTIONS — content will be added per section
+    =========================================== -->
+
+    <!-- Hero -->
+    <section id="hero" class="section section--hero" data-scroll-section>
+
+      <!-- Three.js particle canvas — full-bleed background layer -->
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+      <!-- Radial glow + dot grid overlay -->
+      <div class="hero__bg" aria-hidden="true"></div>
+
+      <!-- Gradient orb — bottom right, slowly pulsing -->
+      <div class="hero__orb" aria-hidden="true"></div>
+
+      <!-- Single centered content column -->
+      <div class="container">
+        <div class="hero__content">
+
+          <!-- Muted ALL CAPS label — no border, no background -->
+          <p class="hero__badge">COMMISSION-ONLY SALES PARTNERSHIP</p>
+
+          <!-- Headline — Splitting.js on each line for char-by-char entrance -->
+          <h1 class="hero__heading">
+            <span class="hero__heading-line" data-splitting>Your Agency Delivers.</span>
+            <span class="hero__heading-line" data-splitting>We Fill The Pipeline.</span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="hero__sub">
+            Most agencies are great at the work but struggle to find consistent clients. Ashford Sales operates as your embedded external sales team. We study your brand, identify businesses already spending on ads but losing money to poor conversion, and close them as you. You only pay when we collect.
+          </p>
+
+          <!-- CTA buttons — centered, equal size -->
+          <div class="hero__ctas">
+            <a href="#cta-final" class="btn btn--primary">
+              Partner With Us <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#how-it-works" class="btn btn--outline">See How It Works</a>
+          </div>
+
+          <!-- Trust signals — dot separated, minimal -->
+          <p class="hero__trust">✓ We represent your brand &nbsp;·&nbsp; ✓ Warm prospects only &nbsp;·&nbsp; ✓ Commission on collected revenue</p>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Ticker strip — scrolls between hero and social proof -->
+    <div class="ticker-wrap" aria-hidden="true" data-scroll-section>
+      <div class="ticker">
+        <div class="ticker__track">
+          <span class="ticker__item">COMMISSION ONLY &nbsp;·&nbsp; ZERO UPFRONT COST &nbsp;·&nbsp; ONE PARTNER PER NICHE &nbsp;·&nbsp; 3 CLIENTS IN 30 DAYS &nbsp;·&nbsp; FULL SALES CYCLE &nbsp;·&nbsp; NO RETAINERS &nbsp;·&nbsp;&nbsp;</span>
+          <span class="ticker__item">COMMISSION ONLY &nbsp;·&nbsp; ZERO UPFRONT COST &nbsp;·&nbsp; ONE PARTNER PER NICHE &nbsp;·&nbsp; 3 CLIENTS IN 30 DAYS &nbsp;·&nbsp; FULL SALES CYCLE &nbsp;·&nbsp; NO RETAINERS &nbsp;·&nbsp;&nbsp;</span>
+          <span class="ticker__item">COMMISSION ONLY &nbsp;·&nbsp; ZERO UPFRONT COST &nbsp;·&nbsp; ONE PARTNER PER NICHE &nbsp;·&nbsp; 3 CLIENTS IN 30 DAYS &nbsp;·&nbsp; FULL SALES CYCLE &nbsp;·&nbsp; NO RETAINERS &nbsp;·&nbsp;&nbsp;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Proof Bar -->
+    <section id="social-proof" class="section section--social-proof" data-scroll-section>
+      <div class="container">
+        <div class="proof-bar">
+
+          <!-- Left: stat -->
+          <div class="proof-bar__stat">
+            <span class="proof-bar__number" id="proof-counter">3</span>
+            <span class="proof-bar__stat-label">Clients Closed</span>
+          </div>
+
+          <!-- Divider -->
+          <div class="proof-bar__divider" aria-hidden="true"></div>
+
+          <!-- Center: quote -->
+          <p class="proof-bar__quote">
+            "Ashford Sales closed 3 clients for us within the first 30 days. Zero effort on our end."
+          </p>
+
+          <!-- Divider -->
+          <div class="proof-bar__divider" aria-hidden="true"></div>
+
+          <!-- Right: attribution -->
+          <p class="proof-bar__attribution">Caretmodel.com</p>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Pain Points -->
+    <section id="pain" class="section section--pain" data-scroll-section>
+      <div class="container">
+        <div class="pain__grid">
+
+          <!-- ── Left: headline block ── -->
+          <div class="pain__left">
+            <p class="pain__label">THE PROBLEM</p>
+            <h2 class="pain__heading">Running an agency is hard enough.</h2>
+            <p class="pain__body">You're exceptional at delivering results. But finding and closing clients? That's a full-time job on its own, and most agencies have no system for it.</p>
+            <div class="pain__rule" aria-hidden="true"></div>
+          </div>
+
+          <!-- ── Right: pain points list ── -->
+          <div class="pain__right">
+            <!-- Animated vertical line on far left of section -->
+            <div class="pain__vline" aria-hidden="true">
+              <svg class="pain__vline-svg" viewBox="0 0 2 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <path class="pain__vline-path" d="M1 0 L1 600" stroke="#222222" stroke-width="1" fill="none" stroke-dasharray="600" stroke-dashoffset="600"/>
+              </svg>
+            </div>
+            <ul class="pain__list">
+
+              <li class="pain__item">
+                <span class="pain__num">01</span>
+                <div class="pain__item-divider" aria-hidden="true"></div>
+                <p class="pain__item-text">Hiring in-house sales staff costs $60,000+ per year before a single deal closes</p>
+              </li>
+
+              <li class="pain__item">
+                <span class="pain__num">02</span>
+                <div class="pain__item-divider" aria-hidden="true"></div>
+                <p class="pain__item-text">Referrals and word of mouth can't build a predictable growth system</p>
+              </li>
+
+              <li class="pain__item">
+                <span class="pain__num">03</span>
+                <div class="pain__item-divider" aria-hidden="true"></div>
+                <p class="pain__item-text">You're exceptional at delivery but outbound sales is a full time job on its own</p>
+              </li>
+
+              <li class="pain__item">
+                <span class="pain__num">04</span>
+                <div class="pain__item-divider" aria-hidden="true"></div>
+                <p class="pain__item-text">Most commission reps disappear after week one with no system behind them</p>
+              </li>
+
+            </ul>
+
+            <!-- Transition CTA -->
+            <a href="#how-it-works" class="pain__transition">
+              There is a better way. →
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="section section--hiw" data-scroll-section>
+      <div class="container">
+
+        <!-- Live stat counter above header -->
+        <div class="hiw__live-stat" aria-live="polite">
+          <span class="hiw__live-dot" aria-hidden="true"></span>
+          <span class="hiw__live-num" id="hiw-counter">0</span>
+          <span class="hiw__live-label"> Deals Closed This Month</span>
+        </div>
+
+        <!-- Header -->
+        <div class="hiw__header">
+          <p class="hiw__label">THE PROCESS</p>
+          <h2 class="hiw__heading">We handle sales. You handle delivery.</h2>
+          <p class="hiw__subline">Four steps. Zero upfront cost. One goal: signed clients.</p>
+        </div>
+
+        <!-- Cards + connector wrapper -->
+        <div class="hiw__body">
+
+          <!-- Dashed connector line — desktop only, GSAP draws it left-to-right -->
+          <div class="hiw__connector" aria-hidden="true">
+            <div class="hiw__connector-inner"></div>
+          </div>
+
+          <!-- Step cards -->
+          <div class="hiw__cards">
+
+            <!-- 01 -->
+            <div class="hiw__card">
+              <span class="hiw__card-num">01</span>
+              <div class="hiw__card-icon">
+                <!-- Crosshair / target -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="8"/>
+                  <circle cx="12" cy="12" r="3.5"/>
+                  <line x1="12" y1="2" x2="12" y2="8.5"/>
+                  <line x1="12" y1="15.5" x2="12" y2="22"/>
+                  <line x1="2" y1="12" x2="8.5" y2="12"/>
+                  <line x1="15.5" y1="12" x2="22" y2="12"/>
+                </svg>
+              </div>
+              <h3 class="hiw__card-title">We Learn Your Brand</h3>
+              <p class="hiw__card-desc">We study your agency's services, case studies, pricing, tone, and client profile. We represent YOU, not ourselves. Every prospect interaction stays on brand.</p>
+            </div>
+
+            <!-- 02 -->
+            <div class="hiw__card">
+              <span class="hiw__card-num">02</span>
+              <div class="hiw__card-icon">
+                <!-- Search + signal -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="10" cy="10" r="6.5"/>
+                  <line x1="15" y1="15" x2="21" y2="21"/>
+                  <line x1="7.5" y1="10" x2="12.5" y2="10"/>
+                  <line x1="10" y1="7.5" x2="10" y2="12.5"/>
+                </svg>
+              </div>
+              <h3 class="hiw__card-title">We Identify Hot Prospects</h3>
+              <p class="hiw__card-desc">Our system scans businesses already spending on paid ads (Google, Meta, TikTok) and identifies ones with conversion problems on their websites. These are warm targets already losing money they want to fix.</p>
+            </div>
+
+            <!-- 03 -->
+            <div class="hiw__card">
+              <span class="hiw__card-num">03</span>
+              <div class="hiw__card-icon">
+                <!-- Phone -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>
+                </svg>
+              </div>
+              <h3 class="hiw__card-title">We Close As Your Team</h3>
+              <p class="hiw__card-desc">We run the full sales conversation as a brand extension of your agency. When a prospect is ready, we formally request an official quote directly from you. We present your proposal as-is. We never create, modify, or improvise pricing independently. You stay in complete control of every number that goes out.</p>
+            </div>
+
+            <!-- 04 -->
+            <div class="hiw__card">
+              <span class="hiw__card-num">04</span>
+              <div class="hiw__card-icon">
+                <!-- Handoff arrow -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                  <polyline points="15 6 20 6 20 11"/>
+                </svg>
+              </div>
+              <h3 class="hiw__card-title">You Deliver, We Find The Next One</h3>
+              <p class="hiw__card-desc">Signed client gets handed to you. You deliver the work. We immediately go find the next opportunity. Your pipeline never stops moving.</p>
+            </div>
+
+          </div><!-- /.hiw__cards -->
+        </div><!-- /.hiw__body -->
+
+      </div>
+    </section>
+
+    <!-- Value Propositions -->
+    <section id="value-props" class="section section--vp" data-scroll-section>
+      <div class="container">
+        <div class="vp__grid">
+
+          <!-- ── Left: headline + CTA ── -->
+          <div class="vp__left">
+            <!-- Slowly rotating ring -->
+            <div class="vp__ring" aria-hidden="true">
+              <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="200" cy="200" r="196" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+              </svg>
+            </div>
+            <p class="vp__label">WHY ASHFORD SALES</p>
+            <h2 class="vp__heading">Why agencies choose us.</h2>
+            <p class="vp__body">Most commission reps bring nothing but a phone number. We bring a full system, and we only win when you win.</p>
+            <a href="#cta-final" class="btn btn--primary">
+              Partner With Us <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- ── Right: 2x2 value prop cards ── -->
+          <div class="vp__cards">
+
+            <!-- Zero Risk -->
+            <div class="vp__card">
+              <div class="vp__card-icon">
+                <!-- Lightning bolt -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <h3 class="vp__card-title">Zero Financial Risk</h3>
+              <p class="vp__card-desc">You pay 25% commission only after a deal closes and you've already collected the money. No retainers, no salaries, no ad spend. Pure performance.</p>
+            </div>
+
+            <!-- Full Cycle -->
+            <div class="vp__card">
+              <div class="vp__card-icon">
+                <!-- Circular arrows / cycle -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.5 12a9.5 9.5 0 01-9.5 9.5A9.5 9.5 0 012.5 12"/>
+                  <path d="M2.5 12A9.5 9.5 0 0112 2.5"/>
+                  <polyline points="16 2.5 12 2.5 12 6.5"/>
+                  <polyline points="8 21.5 12 21.5 12 17.5"/>
+                </svg>
+              </div>
+              <h3 class="vp__card-title">We Represent Your Brand</h3>
+              <p class="vp__card-desc">Prospects never know we exist. Every call and conversation is your agency voice. When a deal is ready to close, we request your official proposal and present it as-is. We never quote, price, or commit independently. Zero brand risk.</p>
+            </div>
+
+            <!-- Exclusivity -->
+            <div class="vp__card">
+              <div class="vp__card-icon">
+                <!-- Lock -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="11" width="14" height="10" rx="2"/>
+                  <path d="M8 11V7a4 4 0 018 0v4"/>
+                </svg>
+              </div>
+              <h3 class="vp__card-title">Warm Prospect Targeting</h3>
+              <p class="vp__card-desc">We don't cold call random businesses. We identify companies already spending on paid ads with measurable conversion problems: prospects who already have the budget and the pain.</p>
+            </div>
+
+            <!-- 30-Day Trial -->
+            <div class="vp__card">
+              <div class="vp__card-icon">
+                <!-- Calendar -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="17" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <h3 class="vp__card-title">One Exclusive Partner Per Niche</h3>
+              <p class="vp__card-desc">We take on one agency per niche. Your competitors cannot access this system. Your niche is locked exclusively to you.</p>
+            </div>
+
+          </div><!-- /.vp__cards -->
+        </div><!-- /.vp__grid -->
+      </div>
+    </section>
+
+    <!-- Niches -->
+    <section id="niches" class="section section--niches" data-scroll-section>
+      <div class="container">
+
+        <!-- Header -->
+        <div class="niches__header">
+          <p class="niches__label">WHERE WE OPERATE</p>
+          <h2 class="niches__heading">Deep niche focus. Sharper results.</h2>
+          <p class="niches__subline">We don't spread thin across every industry. We go deep in six high-value niches where ad spend is high and sales funnels are weak.</p>
+        </div>
+
+        <!-- Niche cards — 3x2 grid -->
+        <div class="niches__cards niches__cards--sixup">
+
+          <!-- Personal Injury Law Firms -->
+          <div class="niches__card niches__card--lawfirms">
+            <div class="niches__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="3"  x2="12" y2="20"/>
+                <line x1="7"  y1="20" x2="17" y2="20"/>
+                <path d="M6 7l-4 8h8L6 7z"/>
+                <path d="M18 7l-4 8h8l-4-8z"/>
+                <line x1="6"  y1="7" x2="12" y2="4"/>
+                <line x1="18" y1="7" x2="12" y2="4"/>
+              </svg>
+            </div>
+            <h3 class="niches__card-name">Personal Injury Law Firms</h3>
+            <p class="niches__card-desc">Highest Google Ads spenders in the world. Avg contract $8k–$25k.</p>
+          </div>
+
+          <!-- Roofing -->
+          <div class="niches__card niches__card--roofing niches__card--taken">
+            <span class="niches__card-badge" aria-label="Partner secured">PARTNER SECURED</span>
+            <div class="niches__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12L12 3l9 9"/>
+                <path d="M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/>
+              </svg>
+            </div>
+            <h3 class="niches__card-name">Roofing Companies</h3>
+            <p class="niches__card-desc">Single project worth $8k–$25k. Heavy ad spenders with weak funnels.</p>
+          </div>
+
+          <!-- HVAC -->
+          <div class="niches__card niches__card--hvac">
+            <div class="niches__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4"/>
+                <line x1="12" y1="2"    x2="12" y2="5"/>
+                <line x1="12" y1="19"   x2="12" y2="22"/>
+                <line x1="2"  y1="12"   x2="5"  y2="12"/>
+                <line x1="19" y1="12"   x2="22" y2="12"/>
+                <line x1="4.93" y1="4.93"   x2="7.05" y2="7.05"/>
+                <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/>
+                <line x1="4.93" y1="19.07"  x2="7.05" y2="16.95"/>
+                <line x1="16.95" y1="7.05"  x2="19.07" y2="4.93"/>
+              </svg>
+            </div>
+            <h3 class="niches__card-name">HVAC Companies</h3>
+            <p class="niches__card-desc">Emergency-driven leads. Strong ad spend, poor mobile conversion.</p>
+          </div>
+
+          <!-- Med Spas -->
+          <div class="niches__card niches__card--medspas">
+            <div class="niches__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L6 12a6 6 0 1012 0L12 2z"/>
+                <line x1="9.5" y1="14" x2="12" y2="11.5"/>
+                <line x1="12" y1="11.5" x2="14.5" y2="14"/>
+              </svg>
+            </div>
+            <h3 class="niches__card-name">Med Spas &amp; Cosmetic Clinics</h3>
+            <p class="niches__card-desc">High margin treatments. Meta and Google heavy. Booking funnel problems.</p>
+          </div>
+
+          <!-- Dental -->
+          <div class="niches__card niches__card--dental">
+            <div class="niches__card-icon">
+              <!-- Tooth -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C9 2 6 4 6 7c0 1.5.5 3 1 4.5C8 15 8.5 20 10 22h4c1.5-2 2-7 3-10.5.5-1.5 1-3 1-4.5 0-3-3-5-6-5z"/>
+                <path d="M9 7c1 1 5 1 6 0"/>
+              </svg>
+            </div>
+            <h3 class="niches__card-name">Dental Clinics</h3>
+            <p class="niches__card-desc">Implants and Invisalign generate $5k–$20k per patient. Weak appointment funnels.</p>
+          </div>
+
+          <!-- Home Improvement -->
+          <div class="niches__card niches__card--home niches__card--taken">
+            <span class="niches__card-badge" aria-label="Partner secured">PARTNER SECURED</span>
+            <div class="niches__card-icon">
+              <!-- Hammer / tool -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 4l5 5-9.5 9.5-2-2L15 4z"/>
+                <path d="M10.5 18.5L3 21l2.5-7.5"/>
+                <line x1="14" y1="5" x2="19" y2="10"/>
+              </svg>
+            </div>
+            <h3 class="niches__card-name">Home Improvement</h3>
+            <p class="niches__card-desc">Projects $20k–$150k. Google Ads running but lead funnels critically weak.</p>
+          </div>
+
+        </div><!-- /.niches__cards -->
+
+        <!-- Bottom CTA line -->
+        <p class="niches__more">
+          <a href="#cta-final" class="niches__more-link">Your niche not listed? Let's talk.</a>
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Objections / FAQ -->
+    <section id="objections" class="section section--objections" data-scroll-section>
+      <div class="container">
+
+        <!-- Header -->
+        <div class="faq__header">
+          <p class="faq__label">COMMON QUESTIONS</p>
+          <h2 class="faq__heading">We already know what you're thinking.</h2>
+          <p class="faq__subline">Every agency asks the same questions before partnering with us. Here are the honest answers.</p>
+        </div>
+
+        <!-- Accordion list -->
+        <div class="faq__list">
+
+          <div class="faq__item" data-faq>
+            <button class="faq__question" aria-expanded="true">
+              <span class="faq__question-text">How do I know you'll represent my brand properly?</span>
+              <span class="faq__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="8" y1="2" x2="8" y2="14"/>
+                  <line x1="2" y1="8" x2="14" y2="8"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-text">Before a single call is made we go through a full brand onboarding. We learn your services, pricing, tone, and boundaries. Every prospect interaction is reviewed against your guidelines. You stay in complete control. You approve every quote before it goes out.</p>
+            </div>
+          </div>
+
+          <div class="faq__item" data-faq>
+            <button class="faq__question" aria-expanded="false">
+              <span class="faq__question-text">Will you be creating proposals and quoting on our behalf?</span>
+              <span class="faq__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="8" y1="2" x2="8" y2="14"/>
+                  <line x1="2" y1="8" x2="14" y2="8"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-text">Never. We do not create, write, or modify proposals. When a qualified prospect is ready for a quote, we submit a formal request to you and present your official proposal exactly as you provide it. We also cap active quote requests at any one time. We will never flood you with unqualified requests. You only receive quote requests for prospects we have genuinely qualified and are actively working. Your proposals stay yours, your pricing stays yours, your brand stays yours.</p>
+            </div>
+          </div>
+
+          <div class="faq__item" data-faq>
+            <button class="faq__question" aria-expanded="false">
+              <span class="faq__question-text">What if I already have leads in my pipeline?</span>
+              <span class="faq__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="8" y1="2" x2="8" y2="14"/>
+                  <line x1="2" y1="8" x2="14" y2="8"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-text">Commission only applies to clients we directly introduce. Every existing lead, client, or relationship you have is completely yours. We only earn on what we bring.</p>
+            </div>
+          </div>
+
+          <div class="faq__item" data-faq>
+            <button class="faq__question" aria-expanded="false">
+              <span class="faq__question-text">What's the catch?</span>
+              <span class="faq__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="8" y1="2" x2="8" y2="14"/>
+                  <line x1="2" y1="8" x2="14" y2="8"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-text">There isn't one. We only make money when you make money. If we don't close, you pay nothing. We're incentivized to perform, not to charge you.</p>
+            </div>
+          </div>
+
+          <div class="faq__item" data-faq>
+            <button class="faq__question" aria-expanded="false">
+              <span class="faq__question-text">How do you find prospects?</span>
+              <span class="faq__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="8" y1="2" x2="8" y2="14"/>
+                  <line x1="2" y1="8" x2="14" y2="8"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-text">We identify businesses already running paid ads on Google, Meta, or TikTok and scan their websites for conversion problems: slow load times, weak CTAs, broken funnels, poor mobile experience. These aren't cold leads. They're businesses already spending money with a clear, fixable problem your agency solves.</p>
+            </div>
+          </div>
+
+          <div class="faq__item" data-faq>
+            <button class="faq__question" aria-expanded="false">
+              <span class="faq__question-text">What happens after the 30-day trial?</span>
+              <span class="faq__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="8" y1="2" x2="8" y2="14"/>
+                  <line x1="2" y1="8" x2="14" y2="8"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-text">If the trial produces results both parties want to continue, we move to a longer term agreement. If not, you walk away with zero obligation and keep every client we closed during the trial.</p>
+            </div>
+          </div>
+
+          <div class="faq__item" data-faq>
+            <button class="faq__question" aria-expanded="false">
+              <span class="faq__question-text">Do you work with multiple agencies in the same niche?</span>
+              <span class="faq__icon" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                  <line x1="8" y1="2" x2="8" y2="14"/>
+                  <line x1="2" y1="8" x2="14" y2="8"/>
+                </svg>
+              </span>
+            </button>
+            <div class="faq__answer">
+              <p class="faq__answer-text">Never. One exclusive partner per niche. If your niche is open you lock it out completely for every competitor in your market.</p>
+            </div>
+          </div>
+
+        </div><!-- /.faq__list -->
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TESTIMONIAL
+    =========================================== -->
+    <section id="testimonial" class="section section--testimonial" data-scroll-section>
+      <!-- Enormous ghost quotemark background -->
+      <div class="testimonial__bg-quote" aria-hidden="true">&ldquo;</div>
+      <!-- Slowly drifting orbs -->
+      <div class="testimonial__orb testimonial__orb--a" aria-hidden="true"></div>
+      <div class="testimonial__orb testimonial__orb--b" aria-hidden="true"></div>
+
+      <div class="container" style="position:relative;z-index:1">
+
+        <div class="testimonial__header">
+          <span class="section-label">RESULTS</span>
+        </div>
+
+        <div class="testimonial__quote-wrap">
+          <span class="testimonial__quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote class="testimonial__quote testimonial__quote--shimmer">
+            Ashford Sales closed 3 clients for us within the first 30 days. Commission only, zero effort on our end.
+          </blockquote>
+          <p class="testimonial__attribution">Caretmodel.com, Marketing Agency</p>
+        </div>
+
+        <hr class="testimonial__rule" aria-hidden="true">
+
+        <div class="testimonial__stats">
+          <div class="testimonial__stat">
+            <span class="testimonial__stat-number" data-count="30">0</span>
+            <span class="testimonial__stat-unit">Days to First Close</span>
+          </div>
+          <div class="testimonial__stat-divider" aria-hidden="true"></div>
+          <div class="testimonial__stat">
+            <span class="testimonial__stat-number" data-count="3">0</span>
+            <span class="testimonial__stat-unit">Clients Closed</span>
+          </div>
+          <div class="testimonial__stat-divider" aria-hidden="true"></div>
+          <div class="testimonial__stat">
+            <span class="testimonial__stat-number">$0</span>
+            <span class="testimonial__stat-unit">Upfront Cost</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FINAL CTA
+    =========================================== -->
+    <section id="cta-final" class="section section--cta" data-scroll-section>
+      <div class="cta-final__bg" aria-hidden="true"></div>
+      <div class="container cta-final__inner">
+
+        <span class="section-label cta-final__label">GET STARTED</span>
+
+        <h2 class="cta-final__heading">
+          <span class="cta-final__heading-line" data-splitting>Ready to stop chasing clients</span>
+          <span class="cta-final__heading-line" data-splitting>and start closing?</span>
+        </h2>
+
+        <p class="cta-final__sub">We only partner with one agency per niche. If your niche is open, you have a limited window to lock it out before a competitor does.</p>
+        <p class="cta-final__urgency">
+          <span class="cta-final__urgency-bolt" aria-hidden="true">⚡</span>
+          Med Spa and Roofing niches currently open
+        </p>
+
+        <!-- Floating micro particles -->
+        <div class="cta-final__particles" aria-hidden="true" id="cta-particles"></div>
+
+        <!-- Form with animated glowing border wrapper -->
+        <div class="cta-final__form-wrap">
+          <div class="cta-final__form-border" aria-hidden="true"></div>
+        <form class="cta-final__form" name="partner-application" action="#" method="POST" novalidate>
+          <div class="cta-final__field">
+            <input type="text" name="name" id="field-name" class="cta-final__input"
+                   placeholder="Your Name" required autocomplete="name">
+          </div>
+          <div class="cta-final__field">
+            <input type="text" name="agency" id="field-agency" class="cta-final__input"
+                   placeholder="Agency Name" required autocomplete="organization">
+          </div>
+          <div class="cta-final__field">
+            <input type="email" name="email" id="field-email" class="cta-final__input"
+                   placeholder="Work Email" required autocomplete="email">
+          </div>
+          <div class="cta-final__field">
+            <select name="niche" id="field-niche" class="cta-final__input cta-final__select" required>
+              <option value="" disabled selected>Select Your Niche</option>
+              <option value="personal-injury-law">Personal Injury Law</option>
+              <option value="hvac">HVAC</option>
+              <option value="med-spa">Med Spa / Cosmetic Clinic</option>
+              <option value="dental">Dental</option>
+              <option value="other">Other</option>
+            </select>
+            <p class="cta-final__niche-note">Roofing and Home Improvement niches are currently filled.</p>
+          </div>
+          <button type="submit" class="btn btn--primary cta-final__submit">
+            Apply for Partnership <span class="btn__arrow">→</span>
+          </button>
+        </form>
+        </div><!-- /.cta-final__form-wrap -->
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="footer" data-scroll-section>
+      <div class="container footer__inner">
+        <p class="footer__logo">Ashford Sales</p>
+        <p class="footer__copy">&copy; <span id="year"></span> Ashford Sales. All rights reserved.</p>
+        <a href="reps.html" class="footer__reps-link">Join Our Sales Team →</a>
+      </div>
+    </footer>
+
+  </div><!-- /#scroll-container -->
+
+  <!-- =============================================
+       LIBRARY JS — load order matters:
+       1. Three.js      (standalone, no deps)
+       2. GSAP core
+       3. GSAP plugins
+       4. Locomotive Scroll
+       5. AOS
+       6. Splitting.js
+       7. Lottie
+       8. Our scripts (script.js → animations.js)
+  ============================================== -->
+
+  <!-- 1. Three.js — 3D / particle effects -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+  <!-- 2. GSAP core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- 3. GSAP plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- 4. Locomotive Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+
+  <!-- 5. AOS -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+  <!-- 6. Splitting.js -->
+  <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+
+  <!-- 7. Lottie Web -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+  <!-- 8a. UI interactions (nav, hamburger, misc) -->
+  <script src="script.js"></script>
+
+  <!-- 8b. Animation logic (GSAP, Locomotive, AOS, Splitting) -->
+  <script src="animations.js"></script>
+
+</body>
+</html>
